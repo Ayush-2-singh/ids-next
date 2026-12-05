@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FlowerBackdrop } from '@/components/flowers';
 import { differentiators, insights, stats, supportPoints, testimonials, verticals } from '@/lib/content';
 
 const customerLogos = [
@@ -23,6 +24,7 @@ export function Hero() {
             'radial-gradient(circle at 20% 20%, #00a3a1 0, transparent 45%), radial-gradient(circle at 80% 0%, #12507a 0, transparent 40%)',
         }}
       />
+      <FlowerBackdrop className="hidden md:block" />
       <div className="container-page relative grid gap-12 py-20 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <div>
           <p className="eyebrow eyebrow-accent">Cloud hospitality platform</p>
@@ -336,15 +338,16 @@ export function Insights() {
 export function Newsletter() {
   return (
     <section className="container-page pb-20">
-      <div className="grid gap-8 rounded-3xl border border-line p-8 md:grid-cols-2 md:items-center md:p-12">
-        <div>
+      <div className="relative grid gap-8 overflow-hidden rounded-3xl border border-line p-8 md:grid-cols-2 md:items-center md:p-12">
+        <FlowerBackdrop variant="light" />
+        <div className="relative">
           <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Join the newsletter</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-600">
             One email a month on hospitality operations, technology and what is changing at the
             property level. Unsubscribe any time.
           </p>
         </div>
-        <form className="flex flex-col gap-3 sm:flex-row">
+        <form className="relative flex flex-col gap-3 sm:flex-row">
           <label className="sr-only" htmlFor="newsletter-email">
             Email address
           </label>

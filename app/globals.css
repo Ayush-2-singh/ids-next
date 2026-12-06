@@ -111,6 +111,100 @@ body {
   animation: marquee 32s linear infinite;
 }
 
+/* ----------------------------------------------------------------
+   Operating app shell: shared primitives for the demo screens.
+   ---------------------------------------------------------------- */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-300);
+  background: #fbfcfe;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef1f6;
+  vertical-align: middle;
+  color: var(--color-ink-900);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table tbody tr:hover {
+  background: #f9fbfd;
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th.num {
+  text-align: right;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 210px;
+}
+
+.room-cell {
+  border: 1px solid var(--color-line);
+  border-left-width: 3px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.app-input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: #fff;
+  color: var(--color-ink-900);
+}
+
+.app-input::placeholder {
+  color: var(--color-ink-300);
+}
+
+.app-input:focus {
+  outline: 2px solid color-mix(in srgb, var(--color-accent-500) 45%, transparent);
+  outline-offset: 1px;
+  border-color: var(--color-accent-500);
+}
+
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

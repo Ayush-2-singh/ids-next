@@ -5,13 +5,14 @@ export function SiteFooter() {
   return (
     <footer className="bg-brand-950 text-white">
       <div className="container-page py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_0.9fr_1fr]">
           <div>
             <p className="text-lg font-extrabold tracking-tight">
               IDS<span className="text-accent-500">NEXT</span>
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
-              Cloud hospitality software for hotels, restaurants, wellness and banquet operations.
+              Cloud hospitality software for hotels, restaurants, wellness and banquet operations, with one operating record
+              from the front desk to the owner pack.
             </p>
             <p className="mt-6 text-sm leading-relaxed text-white/65">
               2nd Floor, MFAR Green Heart, Phase IV Building,
@@ -20,6 +21,17 @@ export function SiteFooter() {
               <br />
               Bengaluru 560045, India
             </p>
+            <div className="mt-5 space-y-1.5 text-sm">
+              <a href="tel:+919916134605" className="block text-white/75 hover:text-white">
+                +91 9916 134 605 · Sales
+              </a>
+              <a href="tel:+918067670202" className="block text-white/75 hover:text-white">
+                +91 80 6767 0202 · Support
+              </a>
+              <a href="mailto:sales@idsnext.com" className="block text-white/75 hover:text-white">
+                sales@idsnext.com
+              </a>
+            </div>
           </div>
 
           <div>
@@ -32,18 +44,32 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/products/fortunenext" className="text-sm text-white/75 hover:text-white">
+                  FortuneNext PMS
+                </Link>
+              </li>
+              <li>
+                <Link href="/book" className="text-sm text-white/75 hover:text-white">
+                  Direct booking engine
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Company</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">The product</p>
             <ul className="mt-4 space-y-2.5">
               {[
-                { label: 'About us', href: '/about' },
+                { label: 'Platform overview', href: '/platform' },
+                { label: 'Today dashboard', href: '/app' },
+                { label: 'Front desk', href: '/app/front-desk' },
+                { label: 'Housekeeping', href: '/app/housekeeping' },
+                { label: 'Owner view', href: '/app/owner' },
+                { label: 'Reports', href: '/app/reports' },
+                { label: 'Pricing', href: '/pricing' },
                 { label: 'Integrations', href: '/integrations' },
-                { label: 'Customer stories', href: '/testimonials' },
-                { label: 'Insights', href: '/insights' },
-                { label: 'Careers', href: '/careers' },
+                { label: 'Security', href: '/security' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm text-white/75 hover:text-white">
@@ -55,25 +81,23 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Contact</p>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <span className="block text-xs text-white/45">Sales</span>
-                <a href="tel:+919916134605" className="hover:text-white">
-                  +91 9916 134 605
-                </a>
-              </li>
-              <li>
-                <span className="block text-xs text-white/45">Global support</span>
-                <a href="tel:+918067670202" className="hover:text-white">
-                  +91 80 6767 0202
-                </a>
-              </li>
-              <li>
-                <a href="mailto:sales@idsnext.com" className="hover:text-white">
-                  sales@idsnext.com
-                </a>
-              </li>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Company</p>
+            <ul className="mt-4 space-y-2.5">
+              {[
+                { label: 'About us', href: '/about' },
+                { label: 'Customer stories', href: '/testimonials' },
+                { label: 'Insights', href: '/insights' },
+                { label: 'Careers', href: '/careers' },
+                { label: 'Partners', href: '/partners' },
+                { label: 'Contact', href: '/contact' },
+                { label: 'Support', href: '/support' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-white/75 hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -86,6 +110,9 @@ export function SiteFooter() {
             </Link>
             <Link href="/terms" className="hover:text-white/80">
               Terms
+            </Link>
+            <Link href="/app" className="hover:text-white/80">
+              Demo
             </Link>
           </div>
         </div>

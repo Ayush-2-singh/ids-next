@@ -1,4 +1,5 @@
 import {
+  DemoScreens,
   Differentiators,
   Hero,
   Insights,
@@ -16,6 +17,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Platform />
+      <DemoScreens />
       <Logos />
       <Differentiators />
       <Stats />

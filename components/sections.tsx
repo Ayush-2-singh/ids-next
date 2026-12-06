@@ -39,10 +39,13 @@ export function Hero() {
             <Link href="/contact" className="btn btn-primary">
               Request a demo
             </Link>
-            <Link href="/hotels" className="btn btn-secondary">
-              Explore the platform
+            <Link href="/app" className="btn btn-secondary">
+              Open the live demo
             </Link>
           </div>
+          <p className="mt-4 text-xs text-white/40">
+            18 operating screens · sample 148-room property · no signup
+          </p>
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-8">
             <div>
               <dt className="text-xs uppercase tracking-wide text-white/45">Countries</dt>
@@ -121,6 +124,89 @@ export function Platform() {
             </span>
           </Link>
         ))}
+      </div>
+    </section>
+  );
+}
+
+export function DemoScreens() {
+  const screens = [
+    {
+      label: 'Today',
+      href: '/app',
+      body: 'The shift dashboard: occupancy, arrivals, departures, revenue and what needs attention.',
+    },
+    {
+      label: 'Front desk',
+      href: '/app/front-desk',
+      body: 'Arrivals, departures, walk-ins and in-house guests, with room assignment and desk notes.',
+    },
+    {
+      label: 'Housekeeping',
+      href: '/app/housekeeping',
+      body: 'Task board, attendant productivity and inspections, connected to the room plan.',
+    },
+    {
+      label: 'Point of sale',
+      href: '/app/pos',
+      body: 'Restaurant, bar and in-room dining orders, table status and menu margin.',
+    },
+    {
+      label: 'Reports',
+      href: '/app/reports',
+      body: 'Daily flash, RevPAR trend, segment mix and scheduled exports from one ledger.',
+    },
+    {
+      label: 'Owner view',
+      href: '/app/owner',
+      body: 'Portfolio performance, GOP, distributions and the decisions waiting on the owner.',
+    },
+  ];
+
+  return (
+    <section className="bg-brand-950 py-20 text-white md:py-24">
+      <div className="container-page">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow eyebrow-accent">Inside the platform</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+              Not screenshots. Open the screens.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-white/60">
+              The demo runs on a sample 148-room property with real navigation, live-looking statuses and the
+              same records behind every module. Start anywhere.
+            </p>
+          </div>
+          <Link href="/platform" className="shrink-0 text-sm font-semibold text-white/70 hover:text-white">
+            All 18 screens →
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {screens.map((screen, index) => (
+            <Link
+              key={screen.href}
+              href={screen.href}
+              className="group rounded-xl border border-white/10 bg-white/[0.04] p-5 transition hover:border-white/20 hover:bg-white/[0.07]"
+            >
+              <div className="flex items-center justify-between text-[10px] font-semibold text-white/35">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <span className="transition group-hover:text-accent-500">Open ↗</span>
+              </div>
+              <h3 className="mt-3 text-base font-bold text-white">{screen.label}</h3>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-white/50">{screen.body}</p>
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link href="/app" className="btn btn-primary">
+            Enter the demo
+          </Link>
+          <Link href="/contact" className="text-sm font-semibold text-white/65 hover:text-white">
+            Or book a guided walkthrough →
+          </Link>
+        </div>
       </div>
     </section>
   );
